@@ -14,7 +14,7 @@ description: Find duplicate or overlapping Pexels collections, merge their photo
 4. Pick the keeper: the one with more photos. Carry over a description only the other one has.
 5. Show the list (keep, merge in, count, title after) and get one yes for the whole list. It ends in
    deletions, which cannot be undone.
-6. Per pair: `await pexels.merge(fromId, keepId)`. Continue only if `failed` and `missing` are both empty. Set
+6. With a workspace, run `export-collections` first unless today's export already has them. Per pair: `await pexels.merge(fromId, keepId)`. Continue only if `failed` and `missing` are both empty. Set
    the title and description with `pexels.edit(keepId, {...})`.
 7. `await pexels.deleteCollection(fromId, "Exact title")`. The photos stay on the account and in the keeper.
    The old collection's link stops working.

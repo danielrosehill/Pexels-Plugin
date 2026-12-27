@@ -33,10 +33,26 @@ At the end, close the tab you opened.
 | `pexels.contents(id)` | Every item in a collection |
 | `pexels.merge(fromId, toId)` | Copy missing items across and check them; the source is left alone |
 | `pexels.deleteCollection(id, "Exact title")` | Permanent; refuses if the title differs |
+| `pexels.exportAll()`, `pexels.exportJob`, `pexels.saveExport()` | Full export; see `export-collections` |
 | `pexels.picker()`, `pexels.upload(meta)`, `pexels.job` | Upload; see `upload-photos` |
 
 Page JavaScript output is often cut at about 1,000 characters per string: return arrays of short
 fields, not one long string, and avoid returning URLs with query strings.
+
+## Workspace
+
+If the user has a workspace (`workspace` in `config.json` in the folder that
+`bash "${CLAUDE_PLUGIN_ROOT}/scripts/overlay-paths.sh" dir` prints), then:
+
+- Read its `preferences.md` before organising, merging, suggesting or describing. Add a line when the user
+  states a lasting preference.
+- Use `collections.json` and `photos.json` to look things up without calling Pexels, if the export is recent
+  enough for the job. Re-read live before changing anything.
+- After changing collections, append one JSON line per change to `changes/<YYYY-MM>.jsonl` (`at`, `action`,
+  `collection` id and title, `photos` ids, `before` for edits), then commit and push.
+- Deleting collections needs an export from the same day that contains them.
+
+Without one, everything still works; offer `create-workspace` before a big clean-up.
 
 ## Facts (observed 2026-12-27)
 

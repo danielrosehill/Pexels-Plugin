@@ -77,6 +77,27 @@
       const now = new Set((await pexels.contents(toId)).map(x => x.id));
       return { source: from.length, added: added.filter(x => x.ok).map(x => x.id), failed: added.filter(x => !x.ok), missing: from.filter(i => !now.has(i)) };
     },
+    exportAll() { // collections, all own items and membership; runs in background, poll pexels.exportJob, then saveExport()
+      const X = pexels.exportJob = { done: false, stage: 'collections', error: null, data: null };
+      (async () => {
+        const collections = await pexels.collections(), photos = []; let page = 1, pages = 1;
+        X.stage = 'photos';
+        do { const r = await pexels.photos(page); photos.push(...r.items); pages = r.pages; X.at = `${page}/${pages}`; await sleep(200); } while (++page <= pages);
+        X.stage = 'membership'; const by = {};
+        for (const x of photos) for (const c of x.collections) (by[c] = by[c] || new Set()).add(x.id);
+        for (const c of collections) { // re-read only where the count disagrees (other people's photos, changes mid-run)
+          c.items = [...(by[c.id] || [])];
+          if (c.items.length !== c.count) c.items = (await pexels.contents(c.id)).map(x => x.id);
+        }
+        X.data = { exported_at: new Date().toISOString(), collections, photos }; X.stage = 'finished';
+      })().catch(e => { X.error = e.message; }).finally(() => { X.done = true; });
+      return 'started';
+    },
+    saveExport(name = 'pexels-export.json') { // saves to Chrome's download folder
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(pexels.exportJob.data)], { type: 'application/json' }));
+      a.download = name; document.body.append(a); a.click(); a.remove(); return name;
+    },
     async deleteCollection(id, title) { // cannot be undone; the exact current title must be passed
       const c = await pexels.collection(id);
       if (c.title !== title) throw new Error(`title is "${c.title}", not "${title}": nothing deleted`);

@@ -13,6 +13,8 @@ through your own signed-in browser tab.
 | `suggest-collections` | Spot recurring subjects with no collection yet, and create the ones you approve |
 | `merge-duplicate-collections` | Find duplicate collections, merge their photos, delete the leftovers |
 | `describe-collections` | Write descriptions for collections that have none |
+| `create-workspace` | Private repo for exports, change history and your preferences |
+| `export-collections` | Export every collection and photo record to the workspace |
 
 ## Needs
 
@@ -20,6 +22,11 @@ through your own signed-in browser tab.
   (for example Claude in Chrome).
 - `curl` and ImageMagick for thumbnail sheets.
 - Optional: the `google-photos` plugin, for downloading big albums.
+
+## Your data
+
+The workspace is a separate private repository of yours. The plugin only stores its path, in `config.json` in
+its data folder (`scripts/overlay-paths.sh dir` prints where).
 
 ## Good to know
 
