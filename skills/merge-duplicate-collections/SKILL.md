@@ -26,5 +26,6 @@ merging it.
 
 ## Provenance
 
-2026-12-27: finding duplicates and counting overlap run live on 130 collections. `merge` and
-`deleteCollection` not yet run live.
+2026-12-27: full procedure run live. 15 merges, all verified with nothing missing, then 14 merged-away
+collections deleted. A small merge takes about 5 seconds, a 35-photo one about 30, so run several as a
+background job in the page and poll it.
