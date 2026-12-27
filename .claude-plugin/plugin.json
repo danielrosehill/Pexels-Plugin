@@ -1,0 +1,18 @@
+{
+  "name": "pexels",
+  "version": "1.0.0",
+  "description": "Upload photos to Pexels and organise collections: batch upload from local files or Google Photos, create, edit, sort and describe collections.",
+  "author": {
+    "name": "Daniel Rosehill",
+    "url": "https://github.com/danielrosehill"
+  },
+  "repository": "https://github.com/danielrosehill/Pexels-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "pexels",
+    "photos",
+    "stock-photography",
+    "collections",
+    "upload"
+  ]
+}
