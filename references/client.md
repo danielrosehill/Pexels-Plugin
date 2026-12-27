@@ -30,6 +30,9 @@ At the end, close the tab you opened.
 | `pexels.add(id, [photoIds])`, `pexels.remove(id, [photoIds])` | Per-photo `ok` or `error` |
 | `pexels.membership(photoId)` | IDs of the user's collections holding that photo |
 | `pexels.photos(page, {status, unsorted, collection})` | 24 per page, newest first: id, status, tags, alt, collections, thumb |
+| `pexels.contents(id)` | Every item in a collection |
+| `pexels.merge(fromId, toId)` | Copy missing items across and check them; the source is left alone |
+| `pexels.deleteCollection(id, "Exact title")` | Permanent; refuses if the title differs |
 | `pexels.picker()`, `pexels.upload(meta)`, `pexels.job` | Upload; see `upload-photos` |
 
 Page JavaScript output is often cut at about 1,000 characters per string: return arrays of short

@@ -10,6 +10,7 @@ through your own signed-in browser tab.
 | `add-to-collection` | Add photos to a collection, or remove them |
 | `edit-collection` | Rename, describe, make private or public, delete |
 | `organise-collections` | Look at unsorted photos and file them into the collections they fit |
+| `merge-duplicate-collections` | Find duplicate collections, merge their photos, delete the leftovers |
 | `describe-collections` | Write descriptions for collections that have none |
 
 ## Needs

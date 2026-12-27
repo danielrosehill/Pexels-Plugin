@@ -66,6 +66,22 @@
         .map(x => ({ id: Number(x.id), type: x.type, status: x.status, tags: (x.tags || []).map(t => t.name || t), alt: x.alt || x.title || null, collections: x.collection_ids || [], thumb: ((x.image && x.image.small) || (x.video && x.video.thumbnail && (x.video.thumbnail.small || x.video.thumbnail)) || '').toString().split('?')[0] }));
       return { page, pages: j.pagination && j.pagination.total_pages, total: j.pagination && j.pagination.total_results, items };
     },
+    async contents(id) { // every item in a collection
+      const out = []; let page = 1, pages = 1;
+      do { const r = await pexels.photos(page, { collection: id }); out.push(...r.items); pages = r.pages || 1; await sleep(200); } while (++page <= pages);
+      return out;
+    },
+    async merge(fromId, toId) { // copies what is missing into toId; fromId is left untouched
+      const have = new Set((await pexels.contents(toId)).map(x => x.id)), from = (await pexels.contents(fromId)).map(x => x.id);
+      const added = await members('POST', toId, from.filter(i => !have.has(i)));
+      const now = new Set((await pexels.contents(toId)).map(x => x.id));
+      return { source: from.length, added: added.filter(x => x.ok).map(x => x.id), failed: added.filter(x => !x.ok), missing: from.filter(i => !now.has(i)) };
+    },
+    async deleteCollection(id, title) { // cannot be undone; the exact current title must be passed
+      const c = await pexels.collection(id);
+      if (c.title !== title) throw new Error(`title is "${c.title}", not "${title}": nothing deleted`);
+      await call('DELETE', `/v2/collections/${id}`); return { deleted: c };
+    },
     picker() { // file input the agent fills with its upload tool
       document.getElementById('pexels-agent-files')?.remove();
       const i = Object.assign(document.createElement('input'), { type: 'file', multiple: true, id: 'pexels-agent-files' });
