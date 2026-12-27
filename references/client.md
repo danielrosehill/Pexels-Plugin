@@ -42,7 +42,10 @@ fields, not one long string, and avoid returning URLs with query strings.
 - After an edit, the collection's web page can keep showing the old title and privacy on reload. It
   is a cached page. Trust `pexels.collection(id)`.
 - Photo status: `new`, then `approved` or `rejected` (`pre_approved` also seen). Review can finish in
-  minutes. Rejected photos stay out of search but keep a working page and can sit in collections.
+  minutes. A `rejected` photo is still public: signed-out visitors see it in the contributor's gallery and
+  at its own page, and it can sit in collections. Its page is marked `noindex` (approved ones are not), so
+  search engines skip it. Assumed, not tested: it is also left out of Pexels' own search. The site shows
+  no "rejected" label in the gallery, so explain this when reporting the status.
 - **Tags, title and location cannot be changed after upload.** No write call in the site's code does
   it, and the site has no such screen ("Edit" opens Canva). Changing tags means deleting and
   uploading again, which loses views and downloads.
