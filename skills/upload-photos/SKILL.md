@@ -33,6 +33,8 @@ shown. Do not ask again. Upload only what the user pointed at.
 4. `pexels.picker()` adds a file input labelled "Pexels agent files". Find it and fill it with the
    browser's file upload tool. Keep each batch under that tool's size limit (10 MB for claude-in-chrome);
    repeat steps 4 to 6 per batch.
+   claude-in-chrome refuses a file with `~` in its name (phone edits like `IMG123~2.jpg`) with a misleading "not allowed
+   to read" error (seen 2026-12-31): copy it to a plain name first.
 5. `pexels.upload({"a.jpg": {tags: ["pegboard", "workshop"]}, ...})`, keyed by file name. It returns at
    once and works in the background.
 6. Poll `pexels.job` until `done`. Every item should be `submitted` with an `id`. Retry only `failed`
